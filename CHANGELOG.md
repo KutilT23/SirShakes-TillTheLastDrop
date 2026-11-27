@@ -3,6 +3,25 @@
 Přehled všech změn v Sir Shakes: Till The Last Drop.
 Nejnovější záznamy jsou nahoře.
 
+## 2026-11-27
+
+### Opraveno
+
+- **Dva strážní konfrontující hráče naráz zasekli dialog.** Když po hráči běželi dva strážní a první ho dohnal, otevřel se dialog. Jakmile dorazil druhý, spustil svůj dialog přes ten první, přepsal se `aktualniNPC` v `DialogSystemJSON` a první strážný zůstal viset. Dialog pak nereagoval a strážný nechodil za hráčem.
+
+### Změněno
+
+- `GuardNPC`: nová statická proměnná `s_activeConfronter` (zámek konfrontace sdílený mezi všemi strážnými) a `IsAnyGuardConfronting`. Konfrontuje vždy ten strážný, který hráče dohoní první.
+- `GuardNPC.Update()` (stav `GoingToPlayer`): pokud už hráče konfrontuje jiný strážný, tenhle to vzdá a vrátí se na hlídku. Kontrola běží průběžně během pronásledování a znovu při doběhnutí.
+- `GuardNPC`: nová metoda `GiveUpAndReturnToPatrol()` (reset stavu, rychlosti a cesty k waypointu, plus `nextGreetingTime`, aby strážný hráče hned nezdravil).
+- `GuardNPC`: nová metoda `ReleaseConfrontLock()`, volaná v `PlayerPaid()`, `StartAttacking()`, `Respawn()`, `FinishRespawn()` a `OnDisable()`, aby zámek nikdy nezůstal viset.
+
+### Poznámky
+
+- `ReceiveReport()` zůstává beze změny. Druhý strážný se tedy stále rozběhne za hráčem a vzdá se, až když první strážný zámek získá (dojde k hráči).
+- Až bude přidáno, že se po odmítnutí zaplatit rozběhnou oba strážní, stačí v `PlayerRefusedToPay()` zavolat `StartAttacking()` i na ostatní strážné ve stavu `Patrolling` nebo `GoingToPlayer`. Zámek se uvolňuje už v `StartAttacking()`.
+- Pokud je v Unity vypnutý *Reload Domain* (Enter Play Mode Options), statická proměnná přežije restart hry. Pojistkou je `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]` metoda, která zámek vynuluje.
+
 ## 2026-10-30
 
 ### Přidáno
