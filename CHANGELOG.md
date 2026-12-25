@@ -5,6 +5,13 @@ Nejnovější záznamy jsou nahoře.
 
 ## 2026-12-25
 
+### Přidáno
+
+- **NPC v noci nosí torchku.** Ve 22:00 ji vytáhnou a v 6:00 zase schovají, čas se bere z `DayNightCycle`.
+- `TorchArmMask` (Avatar Mask) a nový layer `Torch` v Animator Controlleru NPC, takže animace torchky ovlivňuje jen jednu ruku a chůze i běh fungují dál.
+- `NPCAnimationLink`: nová pole `torch`, `torchLayerName`, `nightStartHour`, `nightEndHour` a `torchBlendSpeed`.
+- `NPCAnimationLink`: nová metoda `UpdateTorch()`, která zapíná objekt torchky a plynule mění váhu layeru. NPC bez přiřazené torchky ruku nezvedá.
+
 ### Změněno
 
 - **Strážný používá dva různé NavMeshe.** Při hlídkování (`Patrolling`) chodí po navmeshi pro agent type `Villager` jako ostatní NPC, ve stavech `GoingToPlayer`, `Confronting` a `Attacking` po navmeshi `Guard`.
@@ -18,7 +25,9 @@ Nejnovější záznamy jsou nahoře.
 - Názvy v Inspectoru musí přesně odpovídat názvům ve `Window > AI > Navigation > Agents`.
 - Oba navmeshe musí být upečené a waypointy strážného musí ležet na navmeshi `Villager`.
 - `respawnPoint` musí ležet na navmeshi `Guard`.
-- 
+- Torchka musí být child kosti dlaně a přiřazená v poli `Torch` na každém NPC.
+- U světel torchek je kvůli výkonu vhodné nastavit `Shadow Type` na `No Shadows`.
+
 ## 2026-11-27
 
 ### Opraveno
