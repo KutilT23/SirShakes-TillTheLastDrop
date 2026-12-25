@@ -3,6 +3,22 @@
 Přehled všech změn v Sir Shakes: Till The Last Drop.
 Nejnovější záznamy jsou nahoře.
 
+## 2026-12-25
+
+### Změněno
+
+- **Strážný používá dva různé NavMeshe.** Při hlídkování (`Patrolling`) chodí po navmeshi pro agent type `Villager` jako ostatní NPC, ve stavech `GoingToPlayer`, `Confronting` a `Attacking` po navmeshi `Guard`.
+- `GuardNPC`: nová pole `patrolAgentType` a `chaseAgentType` (nastavitelná v Inspectoru).
+- `GuardNPC`: nová metoda `UpdateNavMeshType()`, volaná v `Update()`, přepíná `agent.agentTypeID` podle stavu. Přepne jen tehdy, když je do 1 m od strážného cílový navmesh.
+- `GuardNPC`: nová metoda `GetAgentTypeID()`, která podle názvu najde ID agent type.
+- `GuardNPC.FinishRespawn()`: před zapnutím agenta se nastaví chase agent type, `Update()` ho pak přepne na hlídkovací.
+
+### Poznámky
+
+- Názvy v Inspectoru musí přesně odpovídat názvům ve `Window > AI > Navigation > Agents`.
+- Oba navmeshe musí být upečené a waypointy strážného musí ležet na navmeshi `Villager`.
+- `respawnPoint` musí ležet na navmeshi `Guard`.
+- 
 ## 2026-11-27
 
 ### Opraveno
